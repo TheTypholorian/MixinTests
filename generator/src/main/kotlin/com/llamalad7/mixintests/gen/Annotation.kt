@@ -1,5 +1,9 @@
 package com.llamalad7.mixintests.gen
 
+import org.objectweb.asm.Type
+import kotlin.text.indexOf
+import kotlin.text.substring
+
 fun atInvoke(
     method: String,
     ordinal: Int? = null,
@@ -30,6 +34,24 @@ data class Annotation(
     val values: Map<String, Any>
 ) {
     constructor(name: String, vararg values: Pair<String, Any>) : this(name, mapOf(*values))
+
+    fun getMethodType(): Type {
+        if (values["value"] != "INVOKE") {
+            throw UnsupportedOperationException("Get method type of @At ${values["value"]}")
+        }
+
+        val method = values["target"] as? String ?: throw AssertionError(values.toString())
+        return Type.getMethodType(method.substring(method.indexOf('(')))
+    }
+
+    fun getReceiverType(): Type {
+        if (values["value"] != "INVOKE") {
+            throw UnsupportedOperationException("Get method type of @At ${values["value"]}")
+        }
+
+        val method = values["target"] as? String ?: throw AssertionError(values.toString())
+        return Type.getType(method.substring(0, method.indexOf(';') + 1))
+    }
 
     override fun toString(): String {
         fun Any.valueToString() = when (this) {
