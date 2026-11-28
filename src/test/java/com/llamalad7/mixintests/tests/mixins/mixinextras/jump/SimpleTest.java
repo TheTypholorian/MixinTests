@@ -10,7 +10,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@MixinTest(box = JumpTarget.class, minMixinExtras = "1.0.0", mixinExtras = TestOption.ON)
+@MixinTest(
+        box = JumpTarget.class,
+        minMixinExtras = "1.0.0",
+        mixinExtras = TestOption.ON
+)
 public class SimpleTest {
     @Mixin(JumpTarget.class)
     static class TestMixin {
@@ -23,13 +27,11 @@ public class SimpleTest {
         )
         private void cancel(
                 CallbackInfo ci,
-                @Jump(
-                        value = @At(
-                                value = "INVOKE",
-                                target = "Lcom/llamalad7/mixintests/tests/targets/JumpTarget;print(Ljava/lang/Object;)V",
-                                shift = At.Shift.AFTER
-                        )
-                ) JumpInfo jumpInfo
+                @Jump(@At(
+                        value = "INVOKE",
+                        target = "Lcom/llamalad7/mixintests/tests/targets/JumpTarget;print(Ljava/lang/Object;)V",
+                        shift = At.Shift.AFTER
+                )) JumpInfo jumpInfo
         ) {
             jumpInfo.jump();
         }
