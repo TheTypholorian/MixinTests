@@ -210,7 +210,7 @@ fun jump(
 ) = Annotation(
     name = importJump,
     buildMap {
-        put("target", target)
+        put("value", target)
         shiftBeforeStack?.let { put("shiftBeforeStack", it) }
     }
 )

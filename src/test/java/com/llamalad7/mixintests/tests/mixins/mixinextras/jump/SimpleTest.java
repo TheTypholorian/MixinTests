@@ -24,7 +24,7 @@ public class SimpleTest {
         private void cancel(
                 CallbackInfo ci,
                 @Jump(
-                        target = @At(
+                        value = @At(
                                 value = "INVOKE",
                                 target = "Lcom/llamalad7/mixintests/tests/targets/JumpTarget;print(Ljava/lang/Object;)V",
                                 shift = At.Shift.AFTER
