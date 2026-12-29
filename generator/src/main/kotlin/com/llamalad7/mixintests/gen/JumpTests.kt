@@ -1,7 +1,5 @@
 package com.llamalad7.mixintests.gen
 
-import kotlin.collections.map
-
 object JumpTests {
     fun createTestForAllInjectors(
         name: String,

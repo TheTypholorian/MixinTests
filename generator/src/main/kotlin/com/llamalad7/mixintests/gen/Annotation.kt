@@ -1,8 +1,6 @@
 package com.llamalad7.mixintests.gen
 
 import org.objectweb.asm.Type
-import kotlin.text.indexOf
-import kotlin.text.substring
 
 fun atInvoke(
     method: String,
