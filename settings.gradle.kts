@@ -21,4 +21,3 @@ providers.gradleProperty("mixinExtrasDir").orNull?.let { dir ->
         }
     }
 }
-include("generator")

@@ -10,30 +10,21 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@MixinTest(
-        box = JumpTarget.class,
-        minMixinExtras = "1.0.0",
-        mixinExtras = TestOption.ON
-)
-public class SimpleTest {
+@MixinTest(box = JumpTarget.class, minMixinExtras = "1.0.0", shouldFail = true, mixinExtras = TestOption.ON)
+public class JumpStackCheckingTestB {
     @Mixin(JumpTarget.class)
     static class TestMixin {
         @Inject(
-                method = "box()V",
-                at = @At(
-                        value = "INVOKE",
-                        target = "Lcom/llamalad7/mixintests/tests/targets/JumpTarget;print(Ljava/lang/Object;)V"
-                )
+                method = "box",
+                at = @At("HEAD")
         )
-        private void cancel(
+        private void box(
                 CallbackInfo ci,
                 @Jump(@At(
                         value = "INVOKE",
-                        target = "Lcom/llamalad7/mixintests/tests/targets/JumpTarget;print(Ljava/lang/Object;)V",
-                        shift = At.Shift.AFTER
-                )) JumpInfo jumpInfo
+                        target = "Ljava/util/ArrayList;<init>(I)V"
+                )) JumpInfo jump
         ) {
-            jumpInfo.jump();
         }
     }
 }
